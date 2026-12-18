@@ -13,7 +13,6 @@ body{
 p.categorie{
     background-color:black;
     color:white;
-    display:inline-block;
     margin-left: 0px;
     margin-top: -15px;
     margin-bottom: 0;
@@ -23,8 +22,9 @@ p.categorie{
 
 }
 .centre{
-    text-align: center;
-    width:100%
+    display: flex;
+    justify-content: center;
+
 }
 div.contenu{
     background-color:white;
@@ -43,7 +43,6 @@ p.description{
     font-size:14px;
     text-align: center;
     max-width: 400px;
-    display:inline-block;
 }
 div.description{
     text-align: center;
@@ -118,13 +117,14 @@ div.colonne2 p.numero{
     color :white;
     width: 25px;
     height: 25px;
-    text-align: center;
     font-size: 14px;
     font-weight: bold;
-    padding-top: 4px;
-    box-sizing: border-box;
     border-radius: 50%;
     margin: 0;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+
 }   
 div.colonne2 td{
     vertical-align: top;
