@@ -62,6 +62,7 @@ img.image{
     object-fit: cover;
     min-height:200px ;
     background-color: lightgray;
+    width: 100%;
 }
 .tableimage td{
     text-align: center;
