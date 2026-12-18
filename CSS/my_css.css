@@ -1,8 +1,12 @@
+:root{
+    --bleu:#6c829d;
+    --fond: #8ba1bb;
+}
 *{
     overflow:auto;
 }
 body{
-    background-color: #8ba1bb;
+    background-color: var(--fond);
     font-family: Arial;
     margin: 0
 }
@@ -15,7 +19,7 @@ p.categorie{
     margin-bottom: 0;
     padding:8px 18px; 
     font-weight: bold;
-    font: size 16px;
+    font-size: 16px;
 
 }
 .centre{
@@ -93,7 +97,7 @@ div.colonne h2{
     text-align: center;
     text-transform: uppercase;
     font-size: 15px;
-    border-bottom :5px solid #6c829d;
+    border-bottom :5px solid var(--bleu);
     padding-bottom: 5px;
 }
 div.colonne1{
@@ -112,7 +116,7 @@ div.colonne1 p{
 }
 
 div.colonne2 p.numero{
-    background-color :#6c829d;
+    background-color :var(--bleu);
     color :white;
     width: 25px;
     height: 25px;
