@@ -2,7 +2,9 @@
     --bleu:#6c829d;
     --fond: #8ba1bb;
 }
-
+*, *::before, *::after{
+    box-sizing: border-box;
+}
 body{
     background-color: var(--fond);
     font-family: Arial;
@@ -12,11 +14,11 @@ p.categorie{
     background-color:black;
     color:white;
     margin-left: 0px;
-    margin-top: -15px;
+    margin-top: -0.9375rem;
     margin-bottom: 0;
     padding:8px 18px; 
     font-weight: bold;
-    font-size: 16px;
+    font-size: 1rem;
 
 }
 .centre{
@@ -32,11 +34,11 @@ p.categorie{
 }
 h1{
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
     margin-top: 10px
 }
 p.description{
-    font-size:14px;
+    font-size:0.875rem;
     text-align: center;
     max-width: 400px;
 }
@@ -76,10 +78,10 @@ img.image{
 }
 .bandeau-infos dd{
     margin:0;
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 .bandeau-infos dt{
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: bold;
     padding-bottom: 4px;
 }
@@ -92,7 +94,7 @@ img.image{
 .colonne h2{
     text-align: center;
     text-transform: uppercase;
-    font-size: 15px;
+    font-size: 0.9375rem;
     border-bottom :5px solid var(--bleu);
     padding-bottom: 5px;
 }
@@ -105,7 +107,7 @@ img.image{
     border:1px lightgray solid;
     padding: 8px 0;
     text-align: center;
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-top: 4px;
     margin-bottom: 0px
 }
@@ -120,7 +122,7 @@ ol.etapes li{
     gap: 10px;
     align-items: flex-start;
     min-height: 40px;
-    font-size: 14px;
+    font-size: 0.875rem;
     counter-increment: etapes;
     
 }
@@ -134,7 +136,7 @@ ol.etapes li::before{
     border-radius: 50%;
     background-color: var(--bleu);
     color:white;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: bold;
     flex-shrink: 0;
     
@@ -151,11 +153,11 @@ ol.etapes li::before{
        
     }
     .bandeau-infos dd{
-        font-size: 14px;
+        font-size: 0.875rem;
         
     }
     .bandeau-infos dt{
-        font-size: 16px;
+        font-size: 1rem;
     }
     .bandeau-infos{
     
@@ -171,7 +173,7 @@ ol.etapes li::before{
         
         margin-left: auto;
         margin-right: auto;
-        width: 645px;
+        width: 705px;
        
     }
 }
