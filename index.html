@@ -8,78 +8,63 @@
         <link rel="stylesheet" href="CSS/my_css.css" >
     </head>
     <body>
-        
-        <div class="contenu">
-            <div class="centre categorie">
-                <p class="categorie">Recette</p>
-            </div>
-            <h1>Le gateau au chocolat</h1>
-            <div class="centre">
-                <div class="separateur"></div>
-            </div>
-            <div class="centre">
-                <p class="description">"Cette recette facile du gateau au chocolat est un grand classique.Elle fera plaisir aux plus gourmands."</p>
-            </div>
-            <div class="image">
-                <img class="centre image" src="img/gateau.jpg">
-                <table class="tableimage" >
-                    <tr>
-                        <th>Difficulté</th>
-                        <th>Préparation</th>
-                        <th>Cuisson</th>
-                        <th>Temps total</th>
-                    </tr>
-                    <tr>
-                        <td>Facile</td>
-                        <td>10 min</td>
-                        <td>25 min</td>
-                        <td>35min</td>
-                    </tr>
-                </table>
-            </div>
-            <div>
-                <div class="colonne1 colonne">
-                    <h2>Ingrédients</h2>
-                    <div>
-                        <p>Chocolat noir : 200g</p>
-                        <p>Sucre : 150g</p>
-                        <p>Beurre : 200g</p>
-                        <p>Oeufs : 4</p>
-                        <p>Farine : 80g</p>
+        <main>
+            <article class="contenu">
+                <header>
+                    <div class="centre categorie">
+                        <p class="categorie">Recette</p>
                     </div>
+                    <h1>Le gateau au chocolat</h1>
+                    <div class="centre">
+                        <div class="separateur"></div>
+                    </div>
+                    <div class="centre">
+                        <p class="description">"Cette recette facile du gateau au chocolat est un grand classique.Elle fera plaisir aux plus gourmands."</p>
+                    </div>
+                </header>
+                <figure class="photo">
+                    <img class="image" src="img/gateau.jpg" alt="Gâteau au chocolat">
+                    <dl class="bandeau-infos">
+                        <div>
+                            <dt>Difficulté</dt>
+                            <dd>Facile</dd>
+                        </div>
+                        <div>
+                            <dt>Préparation</dt>
+                            <dd>10 min</dd>
+                        </div>
+                        <div>
+                            <dt>Cuisson</dt>
+                            <dd>25 min</dd>
+                        </div>
+                        <div>
+                            <dt>Temps total</dt>
+                            <dd>35min</dd>
+                        </div>
+                    </dl>
+                </figure>
+                <div class="colonnes">
+                    <section class="colonne ingredients">
+                        <h2>Ingrédients</h2>
+                        <ul>
+                            <li>Chocolat noir : 200g</li>
+                            <li>Sucre : 150g</li>
+                            <li>Beurre : 200g</li>
+                            <li>Oeufs : 4</li>
+                            <li>Farine : 80g</li>
+                        </ul>
+                    </section>
+                    <section class="colonne preparation">
+                        <h2>Préparation</h2>
+                        <ol class="etapes">
+                            <li>Faire fondre le chocolat avec le beurre</li>
+                            <li>Mélanger le sucre, les oeufs et la farine</li>
+                            <li>Mélanger le tout pour faire une pate</li>
+                            <li>Mettre au four</li>
+                        </ol>
+                    </section>
                 </div>
-                
-                <div class="colonne2 colonne">
-                    <h2>Préparation</h2>
-                    <table>
-                        <tr>
-                            <td><p class="numero">1</p></td>
-                            <td class=preparation_etapes>
-                                Faire fondre le chocolat avec le beurre
-                            </td>
-                        </tr>
-                        <tr>    
-                            <td><p class="numero">2</p></td>
-                            <td class=preparation_etapes>
-                                Mélanger le sucre, les oeufs et la farine 
-                            </td>
-                        </tr>
-                        <tr>    
-                            <td><p class="numero">3</p></td>
-                            <td class=preparation_etapes>
-                            Mélanger le tout pour faire une pate
-                            </td>
-                        </tr>
-                        <tr>   
-                            <td><p class="numero">4</p></td>
-                            <td class=preparation_etapes>
-                                Mettre au four
-                            </td>
-                        </tr>
-
-                    </table>
-                </div>
-            </div>
-        </div> 
+            </article>
+        </main>
     </body>
 </html>
