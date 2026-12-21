@@ -48,13 +48,15 @@ p.description{
 div.image{
     position: relative;
 }
-.tableimage{
+.bandeau-infos{
     position:absolute;
     bottom:0;
     width:100%;
     color:white;
     background-color: #6c829dc0;
     height: 50px;
+    display: flex;
+    margin:0;
 }
 img.image{
     display:block;
@@ -64,14 +66,20 @@ img.image{
     background-color: lightgray;
     width: 100%;
 }
-.tableimage td{
-    text-align: center;
-    font-size: 12px;
-    vertical-align: top;
+.bandeau-infos div{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
 }
-.tableimage th{
+.bandeau-infos dd{
+    margin:0;
+    font-size: 12px;
+}
+.bandeau-infos dt{
     font-size: 14px;
-    vertical-align:bottom;
+    font-weight: bold;
     padding-bottom: 4px;
 }
 div.colonnes{
@@ -133,14 +141,14 @@ div.colonne2 tr{
         min-width: 350px;
        
     }
-    .tableimage td{
+    .bandeau-infos dd{
         font-size: 14px;
         vertical-align: top;
     }
-    .tableimage th{
+    .bandeau-infos dt{
         font-size: 16px;
     }
-    .tableimage{
+    .bandeau-infos{
     
         height: 80px;
     }
