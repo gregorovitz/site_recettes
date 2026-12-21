@@ -24,7 +24,7 @@ p.categorie{
     justify-content: center;
 
 }
-div.contenu{
+.contenu{
     background-color:white;
     margin: 40px 8px 40px 8px;
     padding:0px 8px 20px 8px;
@@ -45,7 +45,8 @@ p.description{
     height: 1px;
     background-color:black;
 }
-div.image{
+.photo{
+    margin:0;
     position: relative;
 }
 .bandeau-infos{
@@ -82,21 +83,25 @@ img.image{
     font-weight: bold;
     padding-bottom: 4px;
 }
-div.colonnes{
+.colonnes{
     display:grid;
 }
-div.colonne{
+.colonne{
     margin-top: 20px;
 }
-div.colonne h2{
+.colonne h2{
     text-align: center;
     text-transform: uppercase;
     font-size: 15px;
     border-bottom :5px solid var(--bleu);
     padding-bottom: 5px;
 }
-
-div.colonne1 p{
+.ingredients ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ingredients li{
     border:1px lightgray solid;
     padding: 8px 0;
     text-align: center;
@@ -139,7 +144,7 @@ ol.etapes li::before{
 
 @media only screen and (min-width: 768px) {
 
-    div.contenu{
+    .contenu{
         margin: 60px 10% 80px 10%;
         padding:0px 30px 30px 30px;
         min-width: 350px;
@@ -156,13 +161,13 @@ ol.etapes li::before{
     
         height: 80px;
     }
-    div.colonnes{
+    .colonnes{
         grid-template-columns: 1fr 1fr;
         column-gap: 10%;
     }
 }
 @media only screen and (min-width: 900px) {
-    div.contenu{
+    .contenu{
         
         margin-left: auto;
         margin-right: auto;
