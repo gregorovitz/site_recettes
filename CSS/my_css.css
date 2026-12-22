@@ -1,6 +1,7 @@
 :root{
     --bleu:#6c829d;
     --fond: #8ba1bb;
+    --bleu-clair: #e8eef4;
 }
 *, *::before, *::after{
     box-sizing: border-box;
@@ -110,6 +111,11 @@ img.image{
     font-size: 0.875rem;
     margin-top: 0.25rem;
     margin-bottom: 0;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.ingredients li:hover{
+    background-color: var(--bleu-clair);
+    border-color: var(--bleu);
 }
 ol.etapes{
     list-style:none;
@@ -139,7 +145,11 @@ ol.etapes li::before{
     font-size: 0.875rem;
     font-weight: bold;
     flex-shrink: 0;
+    transition: transform 0.25s ease;
     
+}
+ol.etapes li:hover::before{
+    transform: scale(1.15);
 }
 
 /* Styles pour ordinateur*/
@@ -175,5 +185,11 @@ ol.etapes li::before{
         margin-right: auto;
         width: 705px;
        
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .ingredients li,
+    ol.etapes li::before{
+        transition: none;
     }
 }
