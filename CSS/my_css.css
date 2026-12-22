@@ -118,6 +118,34 @@ img.image{
     background-color: var(--bleu-clair);
     border-color: var(--bleu);
 }
+.portions{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    font-weight: bold;
+}
+.portions button{
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--bleu);
+    color: white;
+    font-size: 1.125rem;
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.portions button:hover{
+    transform: scale(1.1);
+}
+.portions button:disabled{
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+}
 ol.etapes{
     list-style:none;
     padding: 0;
