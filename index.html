@@ -5,7 +5,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Gateau au chocolat</title>
-        <link rel="stylesheet" href="CSS/my_css.css" >
+        <link rel="stylesheet" href="css/my_css.css" >
     </head>
     <body>
         <main>
@@ -46,12 +46,17 @@
                 <div class="colonnes">
                     <section class="colonne ingredients">
                         <h2>Ingrédients</h2>
+                        <div class="portions">
+                            <button type="button" id="portions-moins" aria-label="Réduire le nombre de parts">−</button>
+                            <span><span id="nb-portions">8</span> parts</span>
+                            <button type="button" id="portions-plus" aria-label="Augmenter le nombre de parts">+</button>
+                        </div>
                         <ul>
-                            <li>Chocolat noir : 200g</li>
-                            <li>Sucre : 150g</li>
-                            <li>Beurre : 200g</li>
-                            <li>Oeufs : 4</li>
-                            <li>Farine : 80g</li>
+                            <li>Chocolat noir : <span class="quantite" data-quantite="200" data-unite="g">200g</span></li>
+                            <li>Sucre : <span class="quantite" data-quantite="150" data-unite="g">150g</span></li>
+                            <li>Beurre : <span class="quantite" data-quantite="200" data-unite="g">200g</span></li>
+                            <li>Oeufs : <span class="quantite" data-quantite="4" data-unite="">4</span></li>
+                            <li>Farine : <span class="quantite" data-quantite="80" data-unite="g">80g</span></li>
                         </ul>
                     </section>
                     <section class="colonne preparation">
@@ -66,6 +71,6 @@
                 </div>
             </article>
         </main>
-        <script src="Js/main.js" defer></script>
+        <script src="js/main.js" defer></script>
     </body>
 </html>
