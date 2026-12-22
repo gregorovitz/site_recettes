@@ -111,7 +111,8 @@ img.image{
     font-size: 0.875rem;
     margin-top: 0.25rem;
     margin-bottom: 0;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    cursor: pointer;
 }
 .ingredients li:hover{
     background-color: var(--bleu-clair);
@@ -130,7 +131,8 @@ ol.etapes li{
     min-height: 40px;
     font-size: 0.875rem;
     counter-increment: etapes;
-    
+    cursor: pointer;
+    transition: opacity 0.25s ease;
 }
 ol.etapes li::before{
     content: counter(etapes);
@@ -151,7 +153,11 @@ ol.etapes li::before{
 ol.etapes li:hover::before{
     transform: scale(1.15);
 }
-
+.ingredients li.fait,
+ol.etapes li.fait{
+    opacity: 0.45;
+    text-decoration: line-through;
+}
 /* Styles pour ordinateur*/
 
 @media only screen and (min-width: 768px) {
@@ -188,7 +194,7 @@ ol.etapes li:hover::before{
     }
 }
 @media (prefers-reduced-motion: reduce){
-    .ingredients li,
+    .ingredients li,ol.etapes li,
     ol.etapes li::before{
         transition: none;
     }
