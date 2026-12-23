@@ -1,6 +1,56 @@
+let recettes = [];
+let recetteActuelle = null;
+let portions = 0;
+
+const affichagePortions = document.querySelector("#nb-portions");
+const boutonMoins = document.querySelector("#portions-moins");
+const boutonPlus = document.querySelector("#portions-plus");
+
+const mettreAJourPortions = () => {
+    affichagePortions.textContent = portions;
+
+    document.querySelectorAll(".quantite").forEach((quantite) => {
+        const base = Number(quantite.dataset.quantite);
+        const valeur = base * portions / recetteActuelle.portionsBase;
+        const affichee = quantite.dataset.unite === ""
+            ? valeur.toLocaleString("fr-BE", { maximumFractionDigits: 1 })
+            : Math.round(valeur);
+        quantite.textContent = `${affichee}${quantite.dataset.unite}`;
+    });
+
+    boutonMoins.disabled = portions <= 2;
+    boutonPlus.disabled = portions >= recetteActuelle.portionsBase * 2;
+};
+
+boutonMoins.addEventListener("click", () => {
+    portions--;
+    mettreAJourPortions();
+});
+
+boutonPlus.addEventListener("click", () => {
+    portions++;
+    mettreAJourPortions();
+});
+
 const afficherRecette = (recette) => {
-    // Génération des ingrédients
+    recetteActuelle = recette;
+    portions = recette.portionsBase;
+
+    document.title = recette.titre;
+    document.querySelector("#titre-recette").textContent = recette.titre;
+    document.querySelector("#description-recette").textContent = recette.description;
+
+    const image = document.querySelector("#image-recette");
+    image.src = recette.image;
+    image.alt = recette.imageAlt;
+
+    document.querySelector("#info-difficulte").textContent = recette.difficulte;
+    document.querySelector("#info-preparation").textContent = recette.preparation;
+    document.querySelector("#info-cuisson").textContent = recette.cuisson;
+    document.querySelector("#info-temps-total").textContent = recette.tempsTotal;
+
     const listeIngredients = document.querySelector("#liste-ingredients");
+    listeIngredients.innerHTML = "";
 
     recette.ingredients.forEach((ingredient) => {
         const li = document.createElement("li");
@@ -8,8 +58,8 @@ const afficherRecette = (recette) => {
         listeIngredients.append(li);
     });
 
-    // Génération des étapes
     const listeEtapes = document.querySelector("#liste-etapes");
+    listeEtapes.innerHTML = "";
 
     recette.etapes.forEach((etape) => {
         const li = document.createElement("li");
@@ -17,48 +67,29 @@ const afficherRecette = (recette) => {
         listeEtapes.append(li);
     });
 
-    // Ingrédients et étapes cliquables
-    const elementsCliquables = document.querySelectorAll(".ingredients li, .etapes li");
-
-    elementsCliquables.forEach((element) => {
+    document.querySelectorAll(".ingredients li, .etapes li").forEach((element) => {
         element.addEventListener("click", () => {
             element.classList.toggle("fait");
         });
     });
 
-    // Réglage des portions
-    const portionsBase = recette.portionsBase;
-    let portions = recette.portionsBase;
-
-    const affichagePortions = document.querySelector("#nb-portions");
-    const quantites = document.querySelectorAll(".quantite");
-    const boutonMoins = document.querySelector("#portions-moins");
-    const boutonPlus = document.querySelector("#portions-plus");
-
-    const mettreAJourPortions = () => {
-        affichagePortions.textContent = portions;
-
-        quantites.forEach((quantite) => {
-            const base = Number(quantite.dataset.quantite);
-            const valeur = base * portions / portionsBase;
-            const affichee = quantite.dataset.unite === "g"
-                ? Math.round(valeur)
-                : valeur.toLocaleString("fr-BE", { maximumFractionDigits: 1 });
-            quantite.textContent = `${affichee}${quantite.dataset.unite}`;
-        });
-
-        boutonMoins.disabled = portions <= 2;
-        boutonPlus.disabled = portions >= 16;
-    };
-
-    boutonMoins.addEventListener("click", () => {
-        portions--;
-        mettreAJourPortions();
+    document.querySelectorAll("#navigation-recettes button").forEach((bouton) => {
+        bouton.classList.toggle("actif", Number(bouton.dataset.id) === recette.id);
     });
 
-    boutonPlus.addEventListener("click", () => {
-        portions++;
-        mettreAJourPortions();
+    mettreAJourPortions();
+};
+
+const construireNavigation = () => {
+    const navigation = document.querySelector("#navigation-recettes");
+
+    recettes.forEach((recette) => {
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.textContent = recette.titre;
+        bouton.dataset.id = recette.id;
+        bouton.addEventListener("click", () => afficherRecette(recette));
+        navigation.append(bouton);
     });
 };
 
@@ -70,7 +101,8 @@ const chargerRecettes = async () => {
             throw new Error(`Erreur ${reponse.status}`);
         }
 
-        const recettes = await reponse.json();
+        recettes = await reponse.json();
+        construireNavigation();
         afficherRecette(recettes[0]);
     } catch (erreur) {
         console.error("Impossible de charger les recettes :", erreur);

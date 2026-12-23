@@ -2,6 +2,13 @@
     {
         "id": 1,
         "titre": "Le gateau au chocolat",
+        "description": "\"Cette recette facile du gateau au chocolat est un grand classique.Elle fera plaisir aux plus gourmands.\"",
+        "image": "img/gateau.jpg",
+        "imageAlt": "Gâteau au chocolat",
+        "difficulte": "Facile",
+        "preparation": "10 min",
+        "cuisson": "25 min",
+        "tempsTotal": "35min",
         "portionsBase": 8,
         "ingredients": [
             { "nom": "Chocolat noir", "quantite": 200, "unite": "g" },
@@ -15,6 +22,31 @@
             "Mélanger le sucre, les oeufs et la farine",
             "Mélanger le tout pour faire une pate",
             "Mettre au four"
+        ]
+    },
+    {
+        "id": 2,
+        "titre": "Les crêpes",
+        "description": "\"Des crêpes simples et moelleuses, parfaites pour le goûter.\"",
+        "image": "img/crepes.jpg",
+        "imageAlt": "Crêpes",
+        "difficulte": "Facile",
+        "preparation": "10 min",
+        "cuisson": "20 min",
+        "tempsTotal": "30 min",
+        "portionsBase": 4,
+        "ingredients": [
+            { "nom": "Farine", "quantite": 250, "unite": "g" },
+            { "nom": "Lait", "quantite": 500, "unite": "ml" },
+            { "nom": "Oeufs", "quantite": 3, "unite": "" },
+            { "nom": "Sucre", "quantite": 50, "unite": "g" },
+            { "nom": "Beurre fondu", "quantite": 50, "unite": "g" }
+        ],
+        "etapes": [
+            "Mélanger la farine et le sucre",
+            "Ajouter les oeufs puis le lait petit à petit",
+            "Incorporer le beurre fondu et laisser reposer 30 minutes",
+            "Cuire chaque crêpe environ 1 minute de chaque côté"
         ]
     }
 ]
