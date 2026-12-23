@@ -29,7 +29,7 @@ p.categorie{
 }
 .contenu{
     background-color:white;
-    margin: 2.5rem 0.5rem ;
+    margin: 1.25rem 0.5rem;
     padding:0 0.5rem 1.25rem 0.5rem;
     box-shadow: 0px 0px 8px 8px rgba(0,0,0,0.1);
 }
@@ -186,12 +186,37 @@ ol.etapes li.fait{
     opacity: 0.45;
     text-decoration: line-through;
 }
+.navigation-recettes{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2.5rem 0.5rem 0 0.5rem;
+}
+.navigation-recettes button{
+    border: 1px solid var(--bleu);
+    background-color: white;
+    color: var(--bleu);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.navigation-recettes button:hover{
+    background-color: var(--bleu-clair);
+}
+.navigation-recettes button.actif{
+    background-color: var(--bleu);
+    color: white;
+    font-weight: bold;
+}
 /* Styles pour ordinateur*/
 
 @media only screen and (min-width: 768px) {
 
     .contenu{
-        margin: 3.75rem 10% 5rem 10%;
+        margin: 1.25rem 10% 5rem 10%;
         padding:0 1.875rem 1.875rem 1.875rem;
         min-width: 350px;
        
