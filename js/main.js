@@ -95,7 +95,17 @@ const construireNavigation = () => {
         navigation.append(bouton);
     });
 };
+const afficherRecetteDepuisUrl = () => {
+    if (recettes.length === 0) {
+        return;
+    }
 
+    const parametres = new URLSearchParams(window.location.search);
+    const idDemande = Number(parametres.get("recette"));
+    const recette = recettes.find((recette) => recette.id === idDemande) ?? recettes[0];
+
+    afficherRecette(recette);
+};
 const chargerRecettes = async () => {
     try {
         const reponse = await fetch("data/recettes.json");
@@ -106,15 +116,11 @@ const chargerRecettes = async () => {
 
         recettes = await reponse.json();
         construireNavigation();
-
-        const parametres = new URLSearchParams(window.location.search);
-        const idDemande = Number(parametres.get("recette"));
-        const recetteInitiale = recettes.find((recette) => recette.id === idDemande) ?? recettes[0];
-
-        afficherRecette(recetteInitiale);
+        afficherRecetteDepuisUrl();
     } catch (erreur) {
         console.error("Impossible de charger les recettes :", erreur);
     }
 };
 
 chargerRecettes();
+window.addEventListener("popstate", afficherRecetteDepuisUrl);
