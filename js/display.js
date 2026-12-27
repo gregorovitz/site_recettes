@@ -1,3 +1,4 @@
+import { estFavori, basculerFavori } from "./favorites.js";
 
 let recetteActuelle = null;
 let portions = 0;
@@ -5,7 +6,20 @@ let portions = 0;
 const affichagePortions = document.querySelector("#nb-portions");
 const boutonMoins = document.querySelector("#portions-moins");
 const boutonPlus = document.querySelector("#portions-plus");
+const boutonFavori = document.querySelector("#bouton-favori");
 
+const mettreAJourFavori = () => {
+    const favori = estFavori(recetteActuelle.id);
+    boutonFavori.classList.toggle("favori", favori);
+    boutonFavori.setAttribute("aria-pressed", favori);
+    boutonFavori.textContent = favori ? "★ Favori" : "☆ Ajouter aux favoris";
+};
+
+boutonFavori.addEventListener("click", () => {
+    basculerFavori(recetteActuelle.id);
+    mettreAJourFavori();
+    window.dispatchEvent(new CustomEvent("favoris-change"));
+});
 const mettreAJourPortions = () => {
     affichagePortions.textContent = portions;
 
@@ -76,6 +90,6 @@ export const afficherRecette = (recette) => {
     document.querySelectorAll("#navigation-recettes button").forEach((bouton) => {
         bouton.classList.toggle("actif", Number(bouton.dataset.id) === recette.id);
     });
-
+    mettreAJourFavori();
     mettreAJourPortions();
 };
