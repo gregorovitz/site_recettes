@@ -18,6 +18,7 @@ const mettreAJourFavori = () => {
 boutonFavori.addEventListener("click", () => {
     basculerFavori(recetteActuelle.id);
     mettreAJourFavori();
+    window.dispatchEvent(new CustomEvent("favoris-change"));
 });
 const mettreAJourPortions = () => {
     affichagePortions.textContent = portions;

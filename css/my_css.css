@@ -251,6 +251,21 @@ ol.etapes li.fait{
     border-color: #f5b301;
     color: white;
 }
+.recherche .filtre-favoris{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    color: var(--bleu);
+    font-weight: bold;
+    font-size: 0.9375rem;
+    cursor: pointer;
+}
+
+.recherche .filtre-favoris input{
+    width: auto;
+    accent-color: #f5b301;
+}
 /* Styles pour ordinateur*/
 
 @media only screen and (min-width: 768px) {
