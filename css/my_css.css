@@ -186,6 +186,29 @@ ol.etapes li.fait{
     opacity: 0.45;
     text-decoration: line-through;
 }
+.recherche{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 2.5rem 0.5rem 0 0.5rem;
+}
+.recherche label{
+    font-size: 0.9375rem;
+    color: var(--bleu);
+    font-weight: bold;
+}
+.recherche input{
+    width: min(20rem, 100%);
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--bleu);
+    border-radius: 999px;
+    font-size: 1rem;
+}
+#aucun-resultat{
+    text-align: center;
+    margin: 1rem 0.5rem 0 0.5rem;
+}
 .navigation-recettes{
     display: flex;
     flex-wrap: wrap;
