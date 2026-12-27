@@ -124,3 +124,20 @@ const chargerRecettes = async () => {
 
 chargerRecettes();
 window.addEventListener("popstate", afficherRecetteDepuisUrl);
+const normaliser = (texte) =>
+    texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+document.querySelector("#recherche-recettes").addEventListener("input", (evenement) => {
+    const recherche = normaliser(evenement.target.value.trim());
+    let visibles = 0;
+
+    document.querySelectorAll("#navigation-recettes button").forEach((bouton) => {
+        const correspond = normaliser(bouton.textContent).includes(recherche);
+        bouton.hidden = !correspond;
+        if (correspond) {
+            visibles++;
+        }
+    });
+
+    document.querySelector("#aucun-resultat").hidden = visibles > 0;
+});
