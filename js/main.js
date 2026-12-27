@@ -132,7 +132,14 @@ document.querySelector("#recherche-recettes").addEventListener("input", (eveneme
     let visibles = 0;
 
     document.querySelectorAll("#navigation-recettes button").forEach((bouton) => {
-        const correspond = normaliser(bouton.textContent).includes(recherche);
+        const recette = recettes.find((recette) => recette.id === Number(bouton.dataset.id));
+
+        const correspond =
+            normaliser(recette.titre).includes(recherche) ||
+            recette.ingredients.some((ingredient) =>
+                normaliser(ingredient.nom).includes(recherche)
+            );
+
         bouton.hidden = !correspond;
         if (correspond) {
             visibles++;
