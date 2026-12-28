@@ -49,4 +49,32 @@
             "Cuire chaque crêpe environ 1 minute de chaque côté"
         ]
     }
+    ,
+    {
+        "id": 3,
+        "titre": "La quiche lorraine",
+        "description": "\"Une quiche lorraine fondante aux lardons, parfaite avec une salade verte.\"",
+        "image": "img/quiche.webp",
+        "imageAlt": "Quiche lorraine",
+        "difficulte": "Facile",
+        "preparation": "15 min",
+        "cuisson": "35 min",
+        "tempsTotal": "50 min",
+        "portionsBase": 6,
+        "ingredients": [
+            { "nom": "Pâte brisée", "quantite": 1, "unite": "" },
+            { "nom": "Lardons fumés", "quantite": 200, "unite": "g" },
+            { "nom": "Oeufs", "quantite": 3, "unite": "" },
+            { "nom": "Crème liquide", "quantite": 200, "unite": "ml" },
+            { "nom": "Lait", "quantite": 100, "unite": "ml" },
+            { "nom": "Gruyère râpé", "quantite": 100, "unite": "g" }
+        ],
+        "etapes": [
+            "Préchauffer le four à 180 °C et foncer un moule avec la pâte brisée",
+            "Faire revenir les lardons à sec puis les égoutter",
+            "Battre les oeufs avec la crème et le lait, saler et poivrer",
+            "Répartir les lardons et le gruyère sur la pâte, verser l'appareil",
+            "Enfourner 35 minutes jusqu'à ce que la quiche soit dorée"
+        ]
+    }
 ]
