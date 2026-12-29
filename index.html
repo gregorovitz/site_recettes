@@ -5,6 +5,13 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Gateau au chocolat</title>
+        <script>
+            const themeEnregistre = localStorage.getItem("theme");
+            const themeSysteme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "sombre"
+            : "clair";
+    document.documentElement.dataset.theme = themeEnregistre ?? themeSysteme;
+</script>
         <link rel="stylesheet" href="css/my_css.css" >
     </head>
     <body>
