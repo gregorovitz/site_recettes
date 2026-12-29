@@ -6,7 +6,11 @@ let recettes = [];
 const construireNavigation = () => {
     const navigation = document.querySelector("#navigation-recettes");
 
-    recettes.forEach((recette) => {
+    const recettesTriees = recettes.toSorted((a, b) =>
+        a.titre.localeCompare(b.titre, "fr")
+    );
+
+    recettesTriees.forEach((recette) => {
         const bouton = document.createElement("button");
         bouton.type = "button";
         bouton.textContent = recette.titre;
