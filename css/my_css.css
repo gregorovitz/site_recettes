@@ -2,12 +2,25 @@
     --bleu:#6c829d;
     --fond: #8ba1bb;
     --bleu-clair: #e8eef4;
+    --carte: white;
+    --texte: black;
+    --bordure: lightgray;
+}
+
+:root[data-theme="sombre"]{
+    --bleu: #9db8d2;
+    --fond: #1c2733;
+    --bleu-clair: #31465c;
+    --carte: #263444;
+    --texte: #e8eef4;
+    --bordure: #43586e;
 }
 *, *::before, *::after{
     box-sizing: border-box;
 }
 body{
     background-color: var(--fond);
+    color: var(--texte);
     font-family: Arial;
     margin: 0
 }
@@ -28,7 +41,7 @@ p.categorie{
 
 }
 .contenu{
-    background-color:white;
+    background-color: var(--carte);
     margin: 1.25rem 0.5rem;
     padding:0 0.5rem 1.25rem 0.5rem;
     box-shadow: 0px 0px 8px 8px rgba(0,0,0,0.1);
@@ -46,7 +59,7 @@ p.description{
 .separateur{
     width: 100px;
     height: 1px;
-    background-color:black;
+    background-color: var(--texte);
 }
 .photo{
     margin:0;
@@ -105,7 +118,7 @@ img.image{
     list-style: none;
 }
 .ingredients li{
-    border:1px lightgray solid;
+    border:1px var(--bordure) solid;
     padding: 0.5rem 0;
     text-align: center;
     font-size: 0.875rem;
@@ -199,6 +212,8 @@ ol.etapes li.fait{
     font-weight: bold;
 }
 .recherche input{
+    background-color: var(--carte);
+    color: var(--texte);
     width: min(20rem, 100%);
     padding: 0.5rem 1rem;
     border: 1px solid var(--bleu);
@@ -218,7 +233,7 @@ ol.etapes li.fait{
 }
 .navigation-recettes button{
     border: 1px solid var(--bleu);
-    background-color: white;
+    background-color:  var(--carte);
     color: var(--bleu);
     padding: 0.5rem 1rem;
     border-radius: 999px;
@@ -239,7 +254,7 @@ ol.etapes li.fait{
     padding: 0.5rem 1rem;
     border: 1px solid var(--bleu);
     border-radius: 999px;
-    background-color: white;
+    background-color: var(--carte);
     color: var(--bleu);
     font-size: 1rem;
     cursor: pointer;
@@ -265,6 +280,17 @@ ol.etapes li.fait{
 .recherche .filtre-favoris input{
     width: auto;
     accent-color: #f5b301;
+}
+.bouton-theme{
+    margin-top: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--bleu);
+    border-radius: 999px;
+    background-color: var(--carte);
+    color: var(--bleu);
+    font-size: 0.9375rem;
+    font-weight: bold;
+    cursor: pointer;
 }
 /* Styles pour ordinateur*/
 

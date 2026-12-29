@@ -1,6 +1,6 @@
 import { initialiserRecherche } from "./search.js";
 import { afficherRecette } from "./display.js";
-
+import { initialiserTheme } from "./theme.js";
 let recettes = [];
 
 const construireNavigation = () => {
@@ -50,5 +50,6 @@ const chargerRecettes = async () => {
     }
 };
 
+initialiserTheme();
 chargerRecettes();
 window.addEventListener("popstate", afficherRecetteDepuisUrl);
