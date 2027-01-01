@@ -1,11 +1,12 @@
 import { initialiserRecherche } from "./search.js";
 import { afficherRecette } from "./display.js";
 import { initialiserTheme } from "./theme.js";
+import { initialiserFormulaire, lireRecettesPersonnelles } from "./form.js";
 let recettes = [];
 
 const construireNavigation = () => {
     const navigation = document.querySelector("#navigation-recettes");
-
+    navigation.innerHTML = "";
     const recettesTriees = recettes.toSorted((a, b) =>
         a.titre.localeCompare(b.titre, "fr")
     );
@@ -41,7 +42,7 @@ const chargerRecettes = async () => {
             throw new Error(`Erreur ${reponse.status}`);
         }
 
-        recettes = await reponse.json();
+        recettes = [...(await reponse.json()), ...lireRecettesPersonnelles()];
         construireNavigation();
         initialiserRecherche(recettes);
         afficherRecetteDepuisUrl();
@@ -49,7 +50,12 @@ const chargerRecettes = async () => {
         console.error("Impossible de charger les recettes :", erreur);
     }
 };
-
+initialiserFormulaire((recette) => {
+    recettes.push(recette);
+    construireNavigation();
+    afficherRecette(recette);
+    history.pushState(null, "", `?recette=${recette.id}`);
+});
 initialiserTheme();
 chargerRecettes();
 window.addEventListener("popstate", afficherRecetteDepuisUrl);
