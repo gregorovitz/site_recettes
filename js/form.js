@@ -12,7 +12,13 @@ const enregistrerRecette = (recette) => {
     const recettes = [...lireRecettesPersonnelles(), recette];
     localStorage.setItem(CLE, JSON.stringify(recettes));
 };
+export const estRecettePersonnelle = (id) =>
+    lireRecettesPersonnelles().some((recette) => recette.id === id);
 
+export const supprimerRecettePersonnelle = (id) => {
+    const recettes = lireRecettesPersonnelles().filter((recette) => recette.id !== id);
+    localStorage.setItem(CLE, JSON.stringify(recettes));
+};
 export const initialiserFormulaire = (ajouterRecette) => {
     const formulaire = document.querySelector("#formulaire-recette");
     const message = document.querySelector("#message-formulaire");

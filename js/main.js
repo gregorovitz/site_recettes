@@ -59,3 +59,9 @@ initialiserFormulaire((recette) => {
 initialiserTheme();
 chargerRecettes();
 window.addEventListener("popstate", afficherRecetteDepuisUrl);
+window.addEventListener("recette-supprimee", (evenement) => {
+    recettes = recettes.filter((recette) => recette.id !== evenement.detail.id);
+    construireNavigation();
+    afficherRecette(recettes[0]);
+    history.pushState(null, "", `?recette=${recettes[0].id}`);
+});

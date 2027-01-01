@@ -342,7 +342,16 @@ ol.etapes li.fait{
     text-align: center;
     font-weight: bold;
 }
-
+.bouton-supprimer{
+    margin: 1rem 0 1.5rem 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #c0392b;
+    border-radius: 999px;
+    background-color: var(--carte);
+    color: #c0392b;
+    font-size: 1rem;
+    cursor: pointer;
+}
 
 /* Styles pour ordinateur*/
 
