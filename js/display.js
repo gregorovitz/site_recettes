@@ -1,4 +1,5 @@
 import { estFavori, basculerFavori } from "./favorites.js";
+import { estRecettePersonnelle, supprimerRecettePersonnelle } from "./form.js";
 
 let recetteActuelle = null;
 let portions = 0;
@@ -7,6 +8,7 @@ const affichagePortions = document.querySelector("#nb-portions");
 const boutonMoins = document.querySelector("#portions-moins");
 const boutonPlus = document.querySelector("#portions-plus");
 const boutonFavori = document.querySelector("#bouton-favori");
+const boutonSupprimer = document.querySelector("#bouton-supprimer");
 
 const mettreAJourFavori = () => {
     const favori = estFavori(recetteActuelle.id);
@@ -19,6 +21,15 @@ boutonFavori.addEventListener("click", () => {
     basculerFavori(recetteActuelle.id);
     mettreAJourFavori();
     window.dispatchEvent(new CustomEvent("favoris-change"));
+});
+boutonSupprimer.addEventListener("click", () => {
+    if (!window.confirm(`Supprimer définitivement « ${recetteActuelle.titre} » ?`)) {
+        return;
+    }
+    supprimerRecettePersonnelle(recetteActuelle.id);
+    window.dispatchEvent(new CustomEvent("recette-supprimee", {
+        detail: { id: recetteActuelle.id }
+    }));
 });
 const mettreAJourPortions = () => {
     affichagePortions.textContent = portions;
@@ -68,7 +79,13 @@ export const afficherRecette = (recette) => {
 
     recette.ingredients.forEach((ingredient) => {
         const li = document.createElement("li");
-        li.innerHTML = `${ingredient.nom} : <span class="quantite" data-quantite="${ingredient.quantite}" data-unite="${ingredient.unite}">${ingredient.quantite}${ingredient.unite}</span>`;
+        if (ingredient.quantite === null) {
+            li.textContent = ingredient.unite === ""
+                ? ingredient.nom
+                : `${ingredient.nom} : ${ingredient.unite}`;
+        } else {
+            li.innerHTML = `${ingredient.nom} : <span class="quantite" data-quantite="${ingredient.quantite}" data-unite="${ingredient.unite}">${ingredient.quantite}${ingredient.unite}</span>`;
+        }
         listeIngredients.append(li);
     });
 
@@ -90,6 +107,7 @@ export const afficherRecette = (recette) => {
     document.querySelectorAll("#navigation-recettes button").forEach((bouton) => {
         bouton.classList.toggle("actif", Number(bouton.dataset.id) === recette.id);
     });
+    boutonSupprimer.hidden = !estRecettePersonnelle(recette.id);
     mettreAJourFavori();
     mettreAJourPortions();
 };
