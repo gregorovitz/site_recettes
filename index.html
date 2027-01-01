@@ -84,6 +84,43 @@
                     </section>
                 </div>
             </article>
+            <section class="ajout-recette">
+                <details>
+                    <summary>➕ Ajouter une recette</summary>
+                    <form id="formulaire-recette">
+                        <label for="champ-titre">Titre de la recette</label>
+                        <input id="champ-titre" name="titre" type="text" required minlength="3" placeholder="Ex. La tarte aux pommes">
+
+                        <label for="champ-description">Description</label>
+                        <input id="champ-description" name="description" type="text" required placeholder="Ex. Une tarte fondante à la cannelle.">
+
+                        <label for="champ-difficulte">Difficulté</label>
+                        <select id="champ-difficulte" name="difficulte">
+                            <option>Facile</option>
+                            <option>Moyenne</option>
+                            <option>Difficile</option>
+                        </select>
+
+                        <label for="champ-preparation">Préparation (minutes)</label>
+                        <input id="champ-preparation" name="preparation" type="number" required min="0" max="600" value="15">
+
+                        <label for="champ-cuisson">Cuisson (minutes)</label>
+                        <input id="champ-cuisson" name="cuisson" type="number" required min="0" max="600" value="30">
+
+                        <label for="champ-portions">Nombre de parts</label>
+                        <input id="champ-portions" name="portionsBase" type="number" required min="1" max="20" value="4">
+
+                        <label for="champ-ingredients">Ingrédients (un par ligne : nom;quantité;unité)</label>
+                        <textarea id="champ-ingredients" name="ingredients" required rows="5" placeholder="Farine;250;g&#10;Lait;500;ml&#10;Oeufs;3;"></textarea>
+
+                        <label for="champ-etapes">Étapes (une par ligne)</label>
+                        <textarea id="champ-etapes" name="etapes" required rows="5" placeholder="Mélanger la farine et le sucre&#10;Ajouter les oeufs"></textarea>
+
+                        <button type="submit">Ajouter la recette</button>
+                        <p id="message-formulaire" role="status"></p>
+                    </form>
+                </details>
+            </section>
         </main>
         <script type="module" src="js/main.js" ></script>
     </body>
