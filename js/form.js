@@ -28,12 +28,16 @@ export const initialiserFormulaire = (ajouterRecette) => {
             if (ligne.trim() === "") {
                 continue;
             }
-            const [nom, quantite, unite = ""] = ligne.split(";").map((partie) => partie.trim());
-            if (!nom || !(Number(quantite) > 0)) {
+            const [nom, quantite = "", unite = ""] = ligne.split(";").map((partie) => partie.trim());
+            if (!nom || (quantite !== "" && !(Number(quantite) > 0))) {
                 message.textContent = `⚠️ Ingrédient mal formé : « ${ligne} » — format attendu : nom;quantité;unité`;
                 return;
             }
-            ingredients.push({ nom, quantite: Number(quantite), unite });
+            ingredients.push({
+                nom,
+                quantite: quantite === "" ? null : Number(quantite),
+                unite
+            });
         }
 
         const etapes = donnees.get("etapes")

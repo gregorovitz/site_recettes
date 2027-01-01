@@ -68,7 +68,13 @@ export const afficherRecette = (recette) => {
 
     recette.ingredients.forEach((ingredient) => {
         const li = document.createElement("li");
-        li.innerHTML = `${ingredient.nom} : <span class="quantite" data-quantite="${ingredient.quantite}" data-unite="${ingredient.unite}">${ingredient.quantite}${ingredient.unite}</span>`;
+        if (ingredient.quantite === null) {
+            li.textContent = ingredient.unite === ""
+                ? ingredient.nom
+                : `${ingredient.nom} : ${ingredient.unite}`;
+        } else {
+            li.innerHTML = `${ingredient.nom} : <span class="quantite" data-quantite="${ingredient.quantite}" data-unite="${ingredient.unite}">${ingredient.quantite}${ingredient.unite}</span>`;
+        }
         listeIngredients.append(li);
     });
 
