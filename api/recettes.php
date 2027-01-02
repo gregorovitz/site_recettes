@@ -2,20 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Database;
 use App\Recette;
+use App\RecetteRepository;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
 try {
-    $contenu = file_get_contents(__DIR__ . '/../data/recettes.json');
-    if ($contenu === false) {
-        throw new RuntimeException('Recettes introuvables');
-    }
-
-    $donnees = json_decode($contenu, true, flags: JSON_THROW_ON_ERROR);
-    $recettes = array_map(Recette::fromArray(...), $donnees);
+    $repository = new RecetteRepository(Database::connexion());
+    $recettes = $repository->toutes();
 
     echo json_encode(
         array_map(fn (Recette $recette): array => $recette->toArray(), $recettes),
