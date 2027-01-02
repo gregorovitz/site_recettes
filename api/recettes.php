@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 use App\Recette;
 
-require_once __DIR__ . '/../src/Ingredient.php';
-require_once __DIR__ . '/../src/Recette.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
