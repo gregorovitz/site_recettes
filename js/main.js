@@ -34,15 +34,30 @@ const afficherRecetteDepuisUrl = () => {
 
     afficherRecette(recette);
 };
+const recupererRecettes = async () => {
+    for (const source of ["api/recettes.php", "data/recettes.json"]) {
+        try {
+            const reponse = await fetch(source);
+
+            if (!reponse.ok) {
+                continue;
+            }
+
+            const donnees = await reponse.json();
+            if (Array.isArray(donnees)) {
+                console.info(`Recettes chargées depuis ${source}`);
+                return donnees;
+            }
+        } catch {
+            // Source indisponible, on essaie la suivante.
+        }
+    }
+    throw new Error("Aucune source de recettes disponible");
+};
+
 const chargerRecettes = async () => {
     try {
-        const reponse = await fetch("data/recettes.json");
-
-        if (!reponse.ok) {
-            throw new Error(`Erreur ${reponse.status}`);
-        }
-
-        recettes = [...(await reponse.json()), ...lireRecettesPersonnelles()];
+        recettes = [...(await recupererRecettes()), ...lireRecettesPersonnelles()];
         construireNavigation();
         initialiserRecherche(recettes);
         afficherRecetteDepuisUrl();
